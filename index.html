@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Raj Mangal — Backend Developer</title>
+<title>Raj Mangal — Software Developer</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -186,7 +186,7 @@
     opacity: 0;
     animation: fade-up 0.8s 0.65s forwards;
   }
-  .stat-item {}
+  
   .stat-num {
     font-size: 2.4rem;
     font-weight: 800;
@@ -302,8 +302,8 @@
   /* ABOUT */
   .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 64px;
+    grid-template-columns: 1fr;
+    gap: 42px;
     align-items: start;
   }
   .about-text p {
@@ -456,11 +456,17 @@
 
   /* PROJECTS */
   .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    column-count: 2;
+    column-gap: 20px;
+    column-fill: balance;
   }
   .project-card {
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 20px;
+    vertical-align: top;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -569,17 +575,20 @@
 
   /* CONTACT */
   .contact-inner {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 80px;
-    align-items: center;
+    display: block;
+  }
+  .contact-copy {
+    width: 100%;
   }
   .contact-heading {
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(1.8rem, 4vw, 3.5rem);
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: -0.03em;
     margin-bottom: 24px;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
   }
   .contact-heading .accent { color: var(--accent2); }
   .contact-sub {
@@ -590,6 +599,12 @@
   }
   .contact-links-list {
     display: flex; flex-direction: column; gap: 14px;
+  }
+  .contact-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
+    gap: 56px;
+    align-items: start;
   }
   .contact-link-item {
     display: flex; align-items: center; gap: 14px;
@@ -642,8 +657,10 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     color: var(--muted);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
   }
-  .contact-detail-item svg { width: 14px; height: 14px; color: var(--accent); }
+  .contact-detail-item svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--accent); }
 
   /* FOOTER */
   footer {
@@ -756,12 +773,13 @@
     .about-grid { grid-template-columns: 1fr; gap: 36px; }
     .about-skills-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    .projects-grid { grid-template-columns: 1fr; }
+    .projects-grid { column-count: 1; }
     .project-card { padding: 22px; }
 
     .edu-grid { grid-template-columns: 1fr; gap: 14px; }
 
-    .contact-inner { grid-template-columns: 1fr; gap: 36px; }
+    .contact-heading { white-space: normal; }
+    .contact-lower { grid-template-columns: 1fr; gap: 36px; }
 
     footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px; }
   }
@@ -874,16 +892,8 @@
     <span class="line1">Raj</span><br>
     <span class="line2">Mangal</span>
   </h1>
-  <p class="hero-role">Backend Developer specializing in <strong>Python</strong>, <strong>Django</strong> and <strong>scalable APIs</strong></p>
+  <p class="hero-role">Software Developer specializing in <strong>Python</strong>, <strong>Django</strong> and <strong>scalable APIs</strong></p>
   <div class="hero-stats">
-    <div class="stat-item">
-      <div class="stat-num">40<span>+</span></div>
-      <div class="stat-label">RESTful APIs Built</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">10K<span>+</span></div>
-      <div class="stat-label">Concurrent Requests</div>
-    </div>
     <div class="stat-item">
       <div class="stat-num">40<span>%</span></div>
       <div class="stat-label">API Response Reduction</div>
@@ -914,8 +924,7 @@
   </div>
   <div class="about-grid">
     <div class="about-text reveal">
-      <p>I'm a <strong>Backend Developer</strong> with hands on production experience building and securing web applications that scale. My work lives at the intersection of clean architecture, security, and performance.</p>
-      <p>At TechRitzy, I engineered <strong>40+ RESTful APIs</strong> capable of handling 10K+ concurrent requests, implementing layered authentication systems (JWT, MFA via TOTP, OAuth 2.0) and slashing response times by 40% through Redis caching strategies.</p>
+      <p>I'm a <strong>Software Developer</strong> with hands on production experience building and securing web applications that scale. My work lives at the intersection of clean architecture, security, and performance.</p>
       <p>I thrive in <strong>product driven teams</strong> where backend decisions directly shape user experience. Whether it's designing normalized database schemas, building real time WebSocket tools, or architecting microservices from scratch, I bring both depth and care to the work.</p>
       <div class="about-links">
         <a href="https://github.com/mangalji" target="_blank" class="link-chip">
@@ -949,6 +958,8 @@
           <span class="skill-tag">DRF</span>
           <span class="skill-tag">Flask</span>
           <span class="skill-tag">AsyncIO</span>
+          <span class="skill-tag">OpenCV for OCR</span>
+          <span class="skill-tag">PyMuPDF</span>
         </div>
       </div>
       <div class="skill-category">
@@ -956,7 +967,6 @@
         <div class="skill-tags">
           <span class="skill-tag">PostgreSQL</span>
           <span class="skill-tag">MySQL</span>
-          <span class="skill-tag">Redis</span>
           <span class="skill-tag">Django ORM</span>
         </div>
       </div>
@@ -985,6 +995,61 @@
           <span class="skill-tag">WebSockets</span>
           <span class="skill-tag">Postman</span>
           <span class="skill-tag">Pytest</span>
+          <span class="skill-tag">Nmap</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Frontend</div>
+        <div class="skill-tags">
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Vite</span>
+          <span class="skill-tag">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Integrations</div>
+        <div class="skill-tags">
+          <span class="skill-tag">NetSuite REST API</span>
+          <span class="skill-tag">SuiteQL</span>
+          <span class="skill-tag">Gmail API</span>
+          <span class="skill-tag">Zoho Mail API</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">AI &amp; Automation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AI Data Extraction</span>
+          <span class="skill-tag">Gemini API</span>
+          <span class="skill-tag">OpenAI API</span>
+          <span class="skill-tag">Anthropic API</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">System Design</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Multi-tenancy</span>
+          <span class="skill-tag">Background Jobs</span>
+          <span class="skill-tag">Celery</span>
+          <span class="skill-tag">Celery Beat</span>
+          <span class="skill-tag">Redis</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Reliability</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Retry &amp; Backoff</span>
+          <span class="skill-tag">Deduplication</span>
+          <span class="skill-tag">Timing Logs</span>
+          <span class="skill-tag">Audit Logging</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Delivery &amp; Security</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Docker Compose</span>
+          <span class="skill-tag">Zoho Catalyst</span>
+          <span class="skill-tag">Role-based Access</span>
+          <span class="skill-tag">Field Encryption</span>
         </div>
       </div>
     </div>
@@ -1009,7 +1074,7 @@
       </div>
       <div class="exp-role">Backend Developer · Indore</div>
       <ul class="exp-bullets">
-        <li>Built <strong>40+ RESTful APIs</strong> handling 10K+ concurrent requests, secured with token and session authentication, MFA via TOTP, and OAuth 2.0 for third party login via Google and GitHub.</li>
+        <li>Built <strong>RESTful APIs</strong> handling concurrent requests on server, secured with token and session authentication, MFA via TOTP, and OAuth 2.0 for third party login via Google and GitHub.</li>
         <li>Architected both <strong>microservice and monolithic applications</strong>, reducing API response times by 40% through Redis server side caching on high traffic endpoints.</li>
         <li>Engineered a <strong>real time port scanning tool</strong> with persistent WebSocket connections supporting multiple simultaneous scans without performance degradation.</li>
         <li>Scraped <strong>100K+ restaurant reviews</strong> from Zomato and EazyDiner and automated data ingestion for 32K+ movie records, saving around 75% of manual effort.</li>
@@ -1045,6 +1110,31 @@
 
     <div class="project-card">
       <span class="project-num">PROJECT 01</span>
+      <div class="project-title">AGSuite ERP — AI Invoice Automation</div>
+      <p class="project-desc">A multi-tenant platform that turns uploaded invoices and vendor emails into structured, validated Oracle NetSuite Vendor Bills, with configurable extraction templates and document review workflows.</p>
+      <ul class="project-highlights">
+        <li>100+ REST API routes covering authentication, tenants, OCR, email, NetSuite, audit, and administration</li>
+        <li>AI provider choice between Google Gemini, OpenAI, and Anthropic for document and email extraction</li>
+        <li>Database indexing and constraints across tenant, document, job, audit, and integration workflows</li>
+        <li>Dynamic role-aware navigation: Super Admin controls permissions while Company Admins add, remove, and organize workspace tabs</li>
+        <li>NetSuite OAuth 2.0 integration, live reference validation, and subsidiary-based currency resolution</li>
+        <li>Scheduled Gmail and Zoho Mail processing with Celery, Redis, and message deduplication</li>
+        <li>Company-scoped access, document version history, audit records, and workflow timing logs</li>
+      </ul>
+      <div class="project-stack">
+        <span class="stack-tag">Django REST Framework</span>
+        <span class="stack-tag">React</span>
+        <span class="stack-tag">PostgreSQL</span>
+        <span class="stack-tag">Celery</span>
+        <span class="stack-tag">Redis</span>
+        <span class="stack-tag">NetSuite REST API</span>
+        <span class="stack-tag">SuiteQL</span>
+        <span class="stack-tag">AI APIs</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-num">PROJECT 02</span>
       <div class="project-title">Secure Document Sharing Platform</div>
       <p class="project-desc">A production grade document sharing backend with end to end security, privacy by design, and single use access control.</p>
       <ul class="project-highlights">
@@ -1063,7 +1153,7 @@
     </div>
 
     <div class="project-card">
-      <span class="project-num">PROJECT 02</span>
+      <span class="project-num">PROJECT 03</span>
       <div class="project-title">Smart Chat — AI Assisted Chat App</div>
       <p class="project-desc">A real time chat platform with AI powered reply suggestions, built with Django Channels and WebSockets. Developed and demo'd at an AI focused hackathon.</p>
       <ul class="project-highlights">
@@ -1080,7 +1170,7 @@
     </div>
 
     <div class="project-card">
-      <span class="project-num">PROJECT 03</span>
+      <span class="project-num">PROJECT 04</span>
       <div class="project-title">Attendance Monitoring System</div>
       <p class="project-desc">A role based web application for managing student attendance and fee records with automated reporting and streamlined admin workflows.</p>
       <ul class="project-highlights">
@@ -1098,7 +1188,7 @@
     </div>
 
     <div class="project-card">
-      <span class="project-num">PROJECT 04</span>
+      <span class="project-num">PROJECT 05</span>
       <div class="project-title">Pet Adoption Management System</div>
       <p class="project-desc">An end to end pet donation and adoption platform built on Flask with real time status notifications and clean data flows across the entire adoption lifecycle.</p>
       <ul class="project-highlights">
@@ -1150,10 +1240,11 @@
     <div class="section-line"></div>
   </div>
   <div class="contact-inner reveal">
-    <div>
+    <div class="contact-copy">
       <h3 class="contact-heading">Let's build something <span class="accent">great</span> together.</h3>
       <p class="contact-sub">I'm actively looking for my next opportunity on a product driven backend team. Whether you have a role in mind or just want to talk shop, I'd love to hear from you.</p>
-      <div class="contact-links-list">
+      <div class="contact-lower">
+        <div class="contact-links-list">
         <a href="mailto:rajmangal03@gmail.com" class="contact-link-item">
           <div class="contact-link-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -1178,9 +1269,8 @@
           </div>
           linkedin.com/in/rajmangal
         </a>
-      </div>
-    </div>
-    <div class="contact-card">
+        </div>
+        <div class="contact-card">
       <div class="contact-card-title">Quick Info</div>
       <div class="contact-detail">
         <div class="contact-detail-item">
@@ -1193,11 +1283,13 @@
         </div>
         <div class="contact-detail-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          Python, Django, Backend Systems
+          Software Developer, System Design, Backend Systems
         </div>
         <div class="contact-detail-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           MCA Graduate, ITM University
+        </div>
+      </div>
         </div>
       </div>
     </div>
